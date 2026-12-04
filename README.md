@@ -24,6 +24,7 @@ A Quality of Life mod for Hollow Knight: Silksong
   + Faster Boss Introduction
 - Cutscene
   + Skip Cutscenes
+  + Skip Ability Pickup Cutscenes
   + Skip Dream Cutscenes
   + Fully Skip Dream Scenes
   + Skip Weakness Scenes

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using BepInEx.Configuration;
 using Silksong.ModMenu.Elements;
 using Silksong.ModMenu.Models;
@@ -32,6 +31,9 @@ public static class QoLMenu
 
                 else if (settingType == typeof(Configs.LiftSpeed))
                     screenBuilder.Add(Enum<Configs.LiftSpeed>(entry.Value));
+                    
+                else if (settingType == typeof(Configs.BeastlingCallMode))
+                    screenBuilder.Add(Enum<Configs.BeastlingCallMode>(entry.Value));
             }
 
             screen.Add(new TextButton(screenBuilder));
@@ -40,12 +42,10 @@ public static class QoLMenu
         return screen;
     }
 
-    private static ChoiceElement<bool> Bool(ConfigEntry<bool> entry)
+    private static ChoiceElement<bool> Bool(ConfigEntryBase entryBase)
     {
-        var model = new ListChoiceModel<bool>([true, false])
-        {
-            DisplayFn = (idx, val) => val ? "Enabled" : "Disabled"
-        };
+        var model = ChoiceModels.ForBool();
+        var entry = (ConfigEntry<bool>)entryBase;
 
         var element = new ChoiceElement<bool>
         (
@@ -62,9 +62,7 @@ public static class QoLMenu
 
     private static ChoiceElement<T> Enum<T>(ConfigEntryBase entryBase) where T : Enum
     {
-        var values = new List<T>((T[])System.Enum.GetValues(typeof(T)));
-        var model = new ListChoiceModel<T>(values);
-
+        var model = ChoiceModels.ForEnum<T>();
         var entry = (ConfigEntry<T>)entryBase;
 
         var element = new ChoiceElement<T>
