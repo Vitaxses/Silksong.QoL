@@ -40,6 +40,6 @@ internal static class StartManagerPatch
     static void Prefix_Start(StartManager __instance)
     {
         if (Configs.SkipCutscene.Value)
-            __instance.startManagerAnimator?.speed = 1000f;
+            __instance.startManagerAnimator?.speed = 10000f;
     }
 }

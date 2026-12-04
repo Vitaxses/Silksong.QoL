@@ -2,11 +2,18 @@ namespace QoL.FSMEdits;
 
 public static class FastMenu
 {
-    internal static void ShopUI(PlayMakerFSM fsm)
+    public static void All(PlayMakerFSM fsm)
     {
         if (!Configs.FastUI.Value)
             return;
 
+        ShopUI(fsm);
+        GetMapPrompt(fsm);
+        QuestUIPrompt(fsm);
+    }
+
+    public static void ShopUI(PlayMakerFSM fsm)
+    {
         if (fsm.FsmName == "ui_list_item" && (fsm.name == "No" || fsm.name == "Yes"))
         {
             fsm.FindFloatVariable("Fade Time")?.Value = 0.1f;
@@ -36,26 +43,18 @@ public static class FastMenu
         }
     }
 
-    internal static void GetMapPrompt(PlayMakerFSM fsm)
+    public static void GetMapPrompt(PlayMakerFSM fsm)
     {
-        if (!Configs.FastUI.Value)
-            return;
-
         if (fsm is not { name: "UI Msg Get Map(Clone)", FsmName: "Msg Control"})
             return;
 
         fsm.ChangeTransition("Init", FsmEvent.Finished.Name, "Done");
     }
 
-    internal static void QuestUIPrompt(PlayMakerFSM fsm)
+    public static void QuestUIPrompt(PlayMakerFSM fsm)
     {
-        if (!Configs.FastUI.Value)
-            return;
-
         if (fsm.FsmName != "Control" || (fsm.name != "Wish Granted Prompt New(Clone)" && fsm.name != "Wish Promised Prompt(Clone)"))
-        {
             return;
-        }
 
         fsm.gameObject.transform.GetChild(1).GetComponent<Animator>().speed = 2f;
 

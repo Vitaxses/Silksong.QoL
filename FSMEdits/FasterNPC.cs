@@ -1,116 +1,189 @@
 namespace QoL.FSMEdits;
 
-internal static class FasterNpc
+public static class FasterNPC
 {
-    internal static void FasterNPC(PlayMakerFSM fsm)
+    public static void All(PlayMakerFSM fsm)
+    {
+        CogworkDancers(fsm);
+        LaceCitadel(fsm);
+        CogworkPuzzle(fsm);
+        
+        if (fsm.FsmName != "Dialogue")
+            return;
+
+        Seamstress(fsm);
+        Caretaker(fsm);
+        Shakra(fsm);
+        Vaultkeeper(fsm);
+        LastConductor(fsm);
+    }
+
+    public static void CogworkDancers(PlayMakerFSM fsm)
     {
         var statueType = Configs.FasterCogworkStatues.Value;
         if (statueType != Configs.FastCogworkStatues.None && fsm is { FsmName: "Sequence", name: "Boss Scene", gameObject.scene.name: "Cog_Dancers"})
         {
+            Plugin.Logger.LogDebug("Modifying Cogwork Core statues");
+            
             if (!PlayerData.instance.defeatedCogworkDancers && statueType != Configs.FastCogworkStatues.LiftUnlocked)
                 fsm.ChangeTransition("Repeat?", "CANCEL", "All Talk Choose Dlg");
             
             if (statueType != Configs.FastCogworkStatues.QuestUnlocked)
                 fsm.ChangeTransition("Statues End Singing", FsmEvent.Finished.Name, "Return Control");
         }
-        
-        else if (Configs.FasterLaceAct2.Value && fsm is { FsmName: "Control", name: "Lace NPC Citadel Meet" })
-        {
-            bool MistEntrance = fsm.gameObject.scene.name == "Song_20";
-            fsm.DisableActionsOfType<SetMeshRenderer>("Init");
-            fsm.AddMethod("Init", (action) =>
-            {
-                fsm.transform.position += MistEntrance ? new(5.86f, 0f, 0f) : new(-6f, 0f, 0f); // Lace pos
-                if (MistEntrance) fsm.transform.GetChild(0).localPosition += new Vector3(-2f, 0f); // Cutscene trigger
-            });
+    }
 
-            fsm.DisableActionsOfType<HeroPlayLookUpAnim>("Look Up");
-            fsm.DisableActionsOfType<Wait>("Look Up");
-            fsm.ChangeTransition("Look Up", FsmEvent.Finished.Name, "Wait");
-            fsm.DisableActionsOfType<Wait>("Wait");
-            fsm.ChangeTransition("Wait", FsmEvent.Finished.Name, "Jump Antic");
-            fsm.AddAction("Jump Antic", new Wait()
-            {
-                time = 0.1f,
-                finishEvent = FsmEvent.Finished
-            });
-
-            fsm.DisableActionsOfType<Wait>("Wait");
-
-            fsm.DisableActionsOfType<Wait>("Quest Update");
-            fsm.GetFirstActionOfType<Wait>("Wake Rumble")!.time = 0.5f;
-        }
-
-        else if (Configs.FasterMelodyObtain.Value && fsm is { FsmName: "Cyllinder States", name: "puzzle cyllinders" })
-        {
-            fsm.DisableActionsOfType<Wait>("Singing 2");
-            fsm.GetFirstActionOfType<Wait>("BG Choir On")!.enabled = false;
-            fsm.GetLastActionOfType<Wait>("BG Choir On")!.time = 2f;
-        }
-        
-        if (fsm.FsmName != "Dialogue")
+    public static void LaceCitadel(PlayMakerFSM fsm)
+    {
+        if (!Configs.FasterLaceAct2.Value || fsm is not { FsmName: "Control", name: "Lace NPC Citadel Meet" })
             return;
 
-        if (Configs.FasterSeamstress.Value && fsm.gameObject is { name: "Seamstress", scene.name: "Bone_East_Umbrella" })
+        Plugin.Logger.LogDebug("Modifying Citadel Lace dialogue");
+
+        bool lastSceneWasBellway = fsm.gameObject.scene.name == "Song_20";
+        fsm.DisableActionsOfType<SetMeshRenderer>("Init");
+        fsm.AddMethod("Init", (action) =>
         {
-            Plugin.Logger.LogDebug("Modifying Seamstress Dialogue");
-            fsm.GetState("DLG After Dress")!.DisableAction(0);
-            fsm.gameObject.transform.Find("Exit Lore Wall").localPosition = new Vector3(-30f, 1.91f, 0f);
+            fsm.transform.position += lastSceneWasBellway ? new(5.86f, 0f, 0f) : new(-6f, 0f, 0f); // Lace pos
+            if (lastSceneWasBellway)
+                fsm.transform.GetChild(0).localPosition += new Vector3(-2f, 0f); // Cutscene trigger
+        });
+
+        fsm.DisableActionsOfType<HeroPlayLookUpAnim>("Look Up");
+        fsm.DisableActionsOfType<Wait>("Look Up");
+        fsm.ChangeTransition("Look Up", FsmEvent.Finished.Name, "Wait");
+        fsm.DisableActionsOfType<Wait>("Wait");
+        fsm.ChangeTransition("Wait", FsmEvent.Finished.Name, "Jump Antic");
+        fsm.AddAction("Jump Antic", new Wait()
+        {
+            time = 0.1f,
+            finishEvent = FsmEvent.Finished
+        });
+
+        fsm.DisableActionsOfType<Wait>("Wait");
+
+        fsm.DisableActionsOfType<Wait>("Quest Update");
+        fsm.GetFirstActionOfType<Wait>("Wake Rumble")!.time = 0.5f;
+    }
+
+    public static void CogworkPuzzle(PlayMakerFSM fsm)
+    {
+        if (!Configs.FasterMelodyObtain.Value || fsm is not { FsmName: "Cyllinder States", name: "puzzle cyllinders" })
+            return;
+
+        Plugin.Logger.LogDebug("Modifying Cogwork Core puzzle");
+
+        fsm.DisableActionsOfType<Wait>("Singing 2");
+        fsm.GetFirstActionOfType<Wait>("BG Choir On")!.enabled = false;
+        fsm.GetLastActionOfType<Wait>("BG Choir On")!.time = 2f;
+    }
+
+    public static void Seamstress(PlayMakerFSM fsm)
+    {
+        if (!Configs.FasterSeamstress.Value || fsm.gameObject is not { name: "Seamstress", scene.name: "Bone_East_Umbrella" })
+            return;
+
+        Plugin.Logger.LogDebug("Modifying Seamstress Dialogue");
+
+        fsm.GetState("DLG After Dress")!.DisableAction(0);
+        fsm.gameObject.transform.Find("Exit Lore Wall").localPosition = new Vector3(-30f, 1.91f, 0f);
+    }
+
+    public static void Caretaker(PlayMakerFSM fsm)
+    {
+        if (!Configs.FasterCaretaker.Value || fsm.gameObject is not { name: "Enclave Caretaker FirstMeet", scene.name: "Song_Enclave" })
+            return;
+
+        Plugin.Logger.LogDebug("Modifying Caretaker Dialogue");
+
+        if (PlayerData.instance.bellShrineEnclave)
+            PlayerData.instance.metCaretaker = true;
+    }
+
+    public static void Shakra(PlayMakerFSM fsm)
+    {
+        if (!Configs.FasterShakra.Value || fsm.gameObject.name != "Mapper NPC")
+            return;
+
+        Plugin.Logger.LogDebug("Modifying Shakra Dialogue");
+        PlayerData.instance.metMapper = true;
+    }
+    
+    public static void Vaultkeeper(PlayMakerFSM fsm)
+    {
+        if (fsm.gameObject.name != "Librarian")
+            return;
+
+        if (fsm.GetState("Needolin Pre Wait") == null)
+            return;
+
+        var board = fsm.GetComponent<RelicBoardOwner>();
+        if (Configs.FasterVaultkeeper.Value && (board.IsAnyRelicsToDeposit() || board.list.SelectMany(type => type.Relics).Any(relic => relic.SavedData.IsDeposited)))
+        {
+            Plugin.Logger.LogDebug("Modifying Vaultkeeper dialogue");
+            
+            fsm.ChangeTransition("Init", FsmEvent.Finished.Name, "Roar End Small");
+            fsm.DisableActionsOfType<CheckTrackTriggerCount>("Idle");
         }
+
+        if (Configs.FasterMelodyObtain.Value)
+        {
+            Plugin.Logger.LogDebug("Modifying Vaultkeeper melody sequence");
+            
+            fsm.DisableActionsOfType<Wait>("Needolin Pre Wait");
+            fsm.ChangeTransition("Needolin Pre Wait", FsmEvent.Finished.Name, "Needolin");
+        }
+    }
+
+    public static void LastConductor(PlayMakerFSM fsm)
+    {
+        if (!Configs.FasterMelodyObtain.Value || fsm.gameObject.name != "Last Conductor NPC")
+            return;
+
+        Plugin.Logger.LogDebug("Modifying Last Conductor NPC dialogue");
+
+        var startNeedolinState = fsm.GetState("Run Melody Play Prompted")!;
         
-        else if (Configs.FasterCaretaker.Value && fsm.gameObject is { name: "Enclave Caretaker FirstMeet", scene.name: "Song_Enclave" })
+        var runFsm = startNeedolinState.GetFirstActionOfType<RunFSM>()!.fsmTemplateControl.RunFsm;
+        var skipPrompt = runFsm.AddBoolVariable("Skip Prompt");
+
+        runFsm.AddTransition("Init", "SKIP", "Needolin Start");
+
+        runFsm.AddAction("Init", new BoolTest()
         {
-            Plugin.Logger.LogDebug("Modifying Caretaker Dialogue");
-            if (PlayerData.instance.bellShrineEnclave)
-                PlayerData.instance.metCaretaker = true;
-        }
+            boolVariable = skipPrompt,
+            isTrue = FsmEvent.GetFsmEvent("SKIP")
+        });
         
-        else if (Configs.FasterShakra.Value && fsm.gameObject.name == "Mapper NPC")
+        startNeedolinState.GetLastActionOfType<Wait>()!.time = 4f;
+        startNeedolinState.ChangeTransition(FsmEvent.Finished.Name, "Set Learned Melody 2");
+        
+        fsm.InsertMethod("Playing Wait", 1, _ =>
         {
-            Plugin.Logger.LogDebug("Modifying Shakra Dialogue");
-            PlayerData.instance.metMapper = true;
-        }
+            EventRegister.SendEvent("NEEDOLIN LOCK");
+            skipPrompt.Value = true;
+            fsm.SendEvent("MELODY");
+        });
 
-        else if (fsm.gameObject.name == "Librarian")
+        fsm.InsertMethod("Idle", 0, () =>
         {
-            if (fsm.GetState("Needolin Pre Wait") == null)
-                return;
+            skipPrompt.Value = false;
+        });
 
-            var board = fsm.GetComponent<RelicBoardOwner>();
-            if (Configs.FasterVaultkeeper.Value && (board.IsAnyRelicsToDeposit() || board.list.SelectMany(type => type.Relics).Any(relic => relic.SavedData.IsDeposited)))
-            {
-                fsm.ChangeTransition("Init", FsmEvent.Finished.Name, "Roar End Small");
-                fsm.DisableActionsOfType<CheckTrackTriggerCount>("Idle");
-            }
-
-            if (Configs.FasterMelodyObtain.Value)
-            {
-                fsm.DisableActionsOfType<Wait>("Needolin Pre Wait");
-                fsm.ChangeTransition("Needolin Pre Wait", FsmEvent.Finished.Name, "Needolin");
-            }
-        }
-
-        else if (Configs.FasterMelodyObtain.Value && fsm.gameObject.name == "Last Conductor NPC")
+        fsm.AddTransition("Playing Wait", "MELODY", startNeedolinState.Name);
+        fsm.InsertMethod("End Dialogue", 1, _ =>
         {
-            fsm.GetLastActionOfType<Wait>("Run Melody Play Prompted")!.time = 4f;
-            fsm.ChangeTransition("Run Melody Play Prompted", FsmEvent.Finished.Name, "Set Learned Melody 2");
-            fsm.InsertMethod("Playing Wait", 1, _ =>
+            EventRegister.SendEvent("FSM CANCEL");
+            
+            HeroController.instance.RegainControl();
+
+            if (!HudCanvas.IsVisible) 
             {
-                EventRegister.SendEvent("NEEDOLIN LOCK");
-                fsm.SendEvent("MELODY");
-            });
-            fsm.AddTransition("Playing Wait", "MELODY", "Run Melody Play Prompted");
-            fsm.InsertMethod("End Dialogue", 1, _ =>
-            {
-                EventRegister.SendEvent("FSM CANCEL");
-                HeroController.instance.RegainControl();
-                if (!HudCanvas.IsVisible) {
                 // Why TC
                 HudCanvas canvas = HudCanvas.instance;
                 canvas.targetFsm.SendEvent("IN");
                 FSMUtility.SendEventToGameObject(canvas.gameObject, "INVENTORY OPEN COMPLETE", true);
             }
-            });
-        }
+        });
     }
 }

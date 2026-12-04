@@ -2,15 +2,44 @@ using GlobalEnums;
 
 namespace QoL.FSMEdits;
 
-internal static class Bellway
+public static class Bellway
 {
     private static bool IsInBellwayScene(Component component) =>
         FastTravelScenes._scenes.ContainsValue(
             GameManager.InternalBaseSceneName(component.gameObject.scene.name)
         );
 
-    internal static void BellBeast(PlayMakerFSM fsm)
+    public static void BellBeast(PlayMakerFSM fsm)
     {
+        if (Configs.BellBeastFling.Value && fsm is { FsmName: "Hero Fling Out", name: "Bone Beast NPC"})
+        {
+            var facingDir = fsm.AddFloatVariable("Fling Direction");
+            var ih = InputHandler.Instance;
+
+            fsm.GetState("Position")!.InsertMethod(() => facingDir.Value = ih.GetSticksInput(out _).x, 0, everyFrame: true);
+            fsm.GetState("Hero Fing Out")!.InsertMethod(() =>
+            {
+                if (facingDir.Value == 0)
+                    return;
+
+                var fsmTarget = fsm.GetVector2Variable("Hero Pos");
+                var target = fsmTarget.Value.x - fsm.transform.position.x;
+                
+                bool isFacingRight = target > 0f;
+                bool Invert = false;
+
+                if ((isFacingRight && facingDir.Value < 0) || (!isFacingRight && facingDir.Value > 0))
+                    Invert = true;
+                
+                target = Invert ? target * -1 : target;
+                
+                HeroController.instance.cState.facingRight = target > 0;
+                HeroController.instance.RefreshScale();
+
+                fsmTarget.Value = new Vector2(target + fsm.transform.position.x, fsmTarget.Value.y);
+            }, 4);
+        }
+
         if (fsm is not { FsmName: "Interaction", name: "Bone Beast NPC" } || !IsInBellwayScene(fsm))
             return;
 
@@ -40,7 +69,7 @@ internal static class Bellway
             }
         });
 
-        if (Configs.BellBeastFreeWill.Value)
+        if (Configs.BellBeastAlwaysReady.Value)
         {
             // Standby everywhere
             EnumCompare actionCompareLocation = fsm.GetAction<EnumCompare>("Is Already Present?", 1)!;
@@ -82,7 +111,7 @@ internal static class Bellway
         }
     }
 
-    internal static void Toll(PlayMakerFSM fsm)
+    public static void Toll(PlayMakerFSM fsm)
     {
         if (!Configs.FasterBellwayBuy.Value)
             return;

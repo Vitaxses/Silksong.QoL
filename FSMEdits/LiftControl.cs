@@ -1,15 +1,14 @@
 namespace QoL.FSMEdits;
 
-internal static class FsmLiftControl
+public static class FsmLiftControl
 {
-
-    private static bool IsInLiftScene(Component component)
+    public static bool IsInLiftScene(Component component)
     {
         string baseSceneName = GameManager.InternalBaseSceneName(component.gameObject.scene.name);
         return baseSceneName == "Bonetown" || baseSceneName == "Belltown_06" || baseSceneName == "Room_Forge" || baseSceneName == "Dock_01";
     }
 
-    internal static void Lift(PlayMakerFSM fsm)
+    public static void Lift(PlayMakerFSM fsm)
     {
         Configs.LiftSpeed liftSpeed = Configs.FasterLifts.Value;
         if (liftSpeed == Configs.LiftSpeed.Vanilla || !IsInLiftScene(fsm) || fsm is not { FsmName: "Lift Control"})

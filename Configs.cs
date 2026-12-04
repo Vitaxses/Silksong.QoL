@@ -9,9 +9,9 @@ public static class Configs
     public static ConfigEntry<bool> FasterBellwayTravel { get; private set; } = null!;
     public static ConfigEntry<bool> FasterBellwayBuy { get; private set; } = null!;
     public static ConfigEntry<bool> NoBellBeastSleep { get; private set; } = null!;
-    public static ConfigEntry<bool> BellBeastFreeWill { get; private set; } = null!;
-    public static ConfigEntry<bool> FasterBeastlingCall { get; private set; } = null!;
-    // public static ConfigEntry<bool> SkipBeastlingCallPerformance { get; private set; } = null!;
+    public static ConfigEntry<bool> BellBeastAlwaysReady { get; private set; } = null!;
+    public static ConfigEntry<BeastlingCallMode> FasterBeastlingCall { get; private set; } = null!;
+    public static ConfigEntry<bool> BellBeastFling { get; private set; } = null!;
 
     public static ConfigEntry<bool> FasterVentricaTravel { get; private set; } = null!;
     public static ConfigEntry<bool> FasterVentricaBuy { get; private set; } = null!;
@@ -42,6 +42,7 @@ public static class Configs
     public static ConfigEntry<bool> OldPutrifiedPlanks { get; private set; } = null!;
 
     public static ConfigEntry<bool> SkipCutscene { get; private set; } = null!;
+    public static ConfigEntry<bool> SkipAbilityCutscene { get; private set; } = null!;
     public static ConfigEntry<bool> SkipDreamCutscene { get; private set; } = null!;
     public static ConfigEntry<bool> SkipDreamCutsceneFully { get; private set; } = null!;
     public static ConfigEntry<bool> SkipTutorialToolMsg { get; private set; } = null!;
@@ -68,13 +69,11 @@ public static class Configs
         
         FasterBellwayTravel = config.Bind(BellwaySection, "Faster Bellway Travel Animation", true, "Speeds up arrival and departure animations for Bellway travel");
         FasterBellwayBuy = config.Bind(BellwaySection, "Faster Bellway Purchase", true, "Speeds up the animation when buying Bellway stations and calls the Bell Beast afterwards");
-        NoBellBeastSleep = config.Bind(BellwaySection, "BellBeast Always Awake", true, "Keeps the Bell Beast always awake");
-        BellBeastFreeWill = config.Bind(BellwaySection, "BellBeast Always Ready", false, "Makes the Bell Beast always ready at your location");
-        
-        
-        FasterBeastlingCall = config.Bind(BellwaySection, "Faster Beastling Call", true, "Speeds up Beastling call performance and travel");
-        // Disabled for now
-        // SkipBeastlingCallPerformance = config.Bind(BellwaySection, "Skip Beastling Call Performance", false, "Skips the Beastling call performance entirely");
+        NoBellBeastSleep = config.Bind(BellwaySection, "Bell Beast Always Awake", true, "Keeps the Bell Beast always awake");
+        BellBeastAlwaysReady = config.Bind(BellwaySection, "Bell Beast Always Ready", false, "Makes the Bell Beast always ready at your location");
+        BellBeastFling = config.Bind(BellwaySection, "Bell Beast Fling Control", false, "Control the direction you're flung when your ride ends");
+
+        FasterBeastlingCall = config.Bind(BellwaySection, "Faster Beastling Call", BeastlingCallMode.Faster, "Speeds up Beastling call performance and travel");
 
         FasterVentricaTravel = config.Bind(VentricaSection, "Faster Ventrica Travel Animation", true, "Speeds up arrival and departure animations for Ventrica travel");
         FasterVentricaBuy = config.Bind(VentricaSection, "Faster Ventrica Purchase", true, "Speeds up the animation when buying Ventrica stations");
@@ -104,6 +103,7 @@ public static class Configs
         OldPutrifiedPlanks = config.Bind(OldPatchSection, "Old Putrified Ducts Planks", false, "Allows certain tools to break the planks between Bilewater and Putrified Ducts");
 
         SkipCutscene = config.Bind(CutsceneSection, "Skip Cutscenes", true, "Skips cutscenes");
+        SkipAbilityCutscene = config.Bind(CutsceneSection, "Skip Ability Cutscenes", false, "Skips ability pickup cutscenes");
         SkipDreamCutscene = config.Bind(CutsceneSection, "Skip Dream Cutscenes", true, "Skips dream cutscenes (Needolin & First Sinner)");
         SkipDreamCutsceneFully = config.Bind(CutsceneSection, "Fully Skip Dream Scenes", false, "Skips dream scenes entirely");
         SkipTutorialToolMsg = config.Bind(CutsceneSection, "Skip Tool Pickup Tutorial", true, "Skips the first tool pickup tutorial");
@@ -129,5 +129,12 @@ public static class Configs
         SlightlyFaster,
         Fast,
         VeryFast
+    }
+
+    public enum BeastlingCallMode
+    {
+        Vanilla,
+        Faster,
+        Skip
     }
 }

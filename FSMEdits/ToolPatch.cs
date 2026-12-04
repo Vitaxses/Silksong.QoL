@@ -2,7 +2,7 @@ namespace QoL.FSMEdits;
 
 public static class ToolPatch
 {
-    internal static void Scuttlebrace(PlayMakerFSM fsm)
+    public static void Scuttlebrace(PlayMakerFSM fsm)
     {
         if (!Configs.OldScuttlebrace.Value || fsm.FsmName != "Tool Attacks")
             return;

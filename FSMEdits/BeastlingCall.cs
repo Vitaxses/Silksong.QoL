@@ -1,11 +1,19 @@
 ﻿namespace QoL.FSMEdits;
 
-internal static class BeastlingCall {
-    internal static void SilkSpecials(PlayMakerFSM fsm)
+public static class BeastlingCall
+{
+    public static void All(PlayMakerFSM fsm)
     {
-        if (!Configs.FasterBeastlingCall.Value)
+        if (Configs.FasterBeastlingCall.Value == Configs.BeastlingCallMode.Vanilla)
             return;
 
+        SilkSpecials(fsm);
+        Beastlings(fsm);
+        Needolin(fsm);
+    }
+
+    public static void SilkSpecials(PlayMakerFSM fsm)
+    {
         if (fsm is not { FsmName: "Silk Specials", gameObject: { name: "Hero_Hornet(Clone)", scene.name: nameof(UObject.DontDestroyOnLoad) } })
             return;
 
@@ -19,11 +27,8 @@ internal static class BeastlingCall {
         fsm.GetAction<Wait>("Children Leave Fade", 7)!.time = 0.25f;
     }
 
-    internal static void Beastlings(PlayMakerFSM fsm)
+    public static void Beastlings(PlayMakerFSM fsm)
     {
-        if (!Configs.FasterBeastlingCall.Value)
-            return;
-
         if (fsm is not { FsmName: "bellbeast_child_teleport_arrive", gameObject: { name: "Bone Beast Children Teleport(Clone)", scene.name: nameof(UObject.DontDestroyOnLoad) } })
             return;
 
@@ -37,22 +42,18 @@ internal static class BeastlingCall {
         });
     }
 
-    internal static void Needolin(PlayMakerFSM fsmSilkSpecials)
+    public static void Needolin(PlayMakerFSM fsmSilkSpecials)
     {
-        /*
-        if (!Configs.FasterBeastlingCall.Value && !Configs.SkipBeastlingCallPerformance.Value)
-            return;
-
         if (fsmSilkSpecials is not { FsmName: "Silk Specials", gameObject: { name: "Hero_Hornet(Clone)", scene.name: nameof(UObject.DontDestroyOnLoad) } })
             return;
 
         // Needolin SubFSM
-        Fsm fsm = fsmSilkSpecials.GetAction<RunFSM>("Needolin Sub", 2)!.fsmTemplateControl.RunFsm;
+        Fsm fsm = fsmSilkSpecials.GetFirstActionOfType<RunFSM>("Needolin Sub")!.fsmTemplateControl.RunFsm;
 
         fsm.GetAction<BoolTestDelay>("Needolin FT Wait", 4)!.delay = 0f;
         fsm.GetAction<Wait>("Can Fast Travel?", 1)!.time = 0f;
 
         fsm.GetAction<Wait>("Needolin FT Antic", 5)!.time = // Originally 3f
-            Configs.SkipBeastlingCallPerformance.Value ? 0f : 1.5f;*/
+            Configs.FasterBeastlingCall.Value == Configs.BeastlingCallMode.Skip ? 0f : 1.5f;
     }
 }

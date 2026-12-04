@@ -1,14 +1,26 @@
 ﻿namespace QoL.FSMEdits;
 
-internal static class FsmCutscene
+public static class Cutscene
 {
-    internal static void LastDive(PlayMakerFSM fsm)
+    public static void All(PlayMakerFSM fsm)
     {
         if (!Configs.SkipCutscene.Value)
             return;
 
+        LastDive(fsm);
+        Lace2(fsm);
+        FleaTravel(fsm);
+        ShermaAct3Intro(fsm);
+        DivingBell(fsm);
+        CitadelEntrance(fsm);
+    }
+
+    public static void LastDive(PlayMakerFSM fsm)
+    {
         if (fsm is not { FsmName: "Dive Cutscene", gameObject: { name: "Abyss Dive Cutscene", scene.name: "Abyss_05" } })
             return;
+
+        Plugin.Logger.LogDebug("Skipping last dive cutscene");
 
         fsm.DisableAction("Preload Scene", 3); // Don't Preload
         BeginSceneTransition bst = fsm.GetAction<BeginSceneTransition>("Dive End", 9)!;
@@ -16,70 +28,12 @@ internal static class FsmCutscene
         bst.entryGateName = "door_entry";
     }
 
-    internal static void Pinstress(PlayMakerFSM fsm)
+    public static void Lace2(PlayMakerFSM fsm)
     {
-        if (!Configs.SkipCutscene.Value)
-            return;
-
-        if (fsm is not { name: "Pinstress Interior Ground Sit", FsmName: "Behaviour" })
-            return;
-
-        fsm.ChangeTransition("Reposition", FsmEvent.Finished.Name, "Msg");
-        fsm.GetState("Fade Up")?.GetFirstActionOfType<Wait>()?.time = 1f;
-    }
-    
-    internal static void Doctor(PlayMakerFSM fsm)
-    {
-        if (!Configs.SkipCutscene.Value)
-            return;
-
-        if (fsm is not { name: "Doctor Fly", FsmName: "Dialogue" })
-            return;
-
-        var state = fsm.GetState("Set After Scene Pos's")!;
-        
-        state.AddMethod(() => HudCanvas.instance.targetFsm.SendEvent("OUT INSTANT"));
-        fsm.ChangeTransition(state.Name, FsmEvent.Finished.Name, "Combo Bar Prompt");
-    }
-    
-    internal static void Seamstress(PlayMakerFSM fsm)
-    {
-        if (!Configs.SkipCutscene.Value)
-            return;
-
-        if (fsm is not { name: "Seamstress", FsmName: "Dialogue" })
-            return;
-
-        var cinematicState = fsm.GetState("Cinematic")!;
-        cinematicState.DisableActionsOfType<StartCinematic>();
-
-        fsm.AddTransition(cinematicState.Name, FsmEvent.Finished.Name, "Citadel Dlg Skip?");
-    }
-
-    internal static void Plinney(PlayMakerFSM fsm)
-    {        
-        if (!Configs.SkipCutscene.Value)
-            return;
-
-        if (fsm is not { name: "Plinney Inside", FsmName: "Dialogue" })
-            return;
-
-        fsm.InsertAction("Fade Down", new Wait()
-        {
-            time = 0f,
-            finishEvent = FsmEvent.Finished
-        }, 2);
-
-        fsm.ChangeTransition("Fade Down", FsmEvent.Finished.Name, "Upgrade");
-    }
-
-    internal static void Lace2(PlayMakerFSM fsm)
-    {
-        if (!Configs.SkipCutscene.Value)
-            return;
-
         if (fsm is { name: "door_cutsceneEndLaceTower", FsmName: "Travel Control" })
         {
+            Plugin.Logger.LogDebug("Modifying Lace 2 lift");
+
             fsm.ChangeTransition("Lift Arrive?", "FALSE", "Lift Already Here");
             fsm.transform.GetChild(2).GetComponent<Animator>().speed = 5f; // Birdcage
             fsm.GetState("Enter")!.GetFirstActionOfType<iTweenMoveTo>()!.speed = 25f;
@@ -106,6 +60,8 @@ internal static class FsmCutscene
         
         else if (fsm is { FsmName: "Sequence", name: "Boss Scene", gameObject.scene.name: "Cog_Dancers"})
         {
+            Plugin.Logger.LogDebug("Modifying Lace 2 Cogwork Core lift");
+
             var coreTransform = fsm.transform.GetChild(12);
             coreTransform.GetComponent<Animator>().speed = 4f; // Core Rotator
             fsm.DisableActionsOfType<Wait>("Lift Inspect Wait");
@@ -131,11 +87,8 @@ internal static class FsmCutscene
         }
     }
 
-    internal static void FleaTravel(PlayMakerFSM fsm)
+    public static void FleaTravel(PlayMakerFSM fsm)
     {
-        if (!Configs.SkipCutscene.Value)
-            return;
-        
         if (fsm is { FsmName: "Quest End Sequence", name: "Caravan"} )
         {
             fsm.GetState("Fade Down")!.GetFirstActionOfType<Wait>()!.time = 1.5f;
@@ -167,11 +120,8 @@ internal static class FsmCutscene
         }
     }
 
-    internal static void ShermaAct3Intro(PlayMakerFSM fsm)
+    public static void ShermaAct3Intro(PlayMakerFSM fsm)
     {
-        if (!Configs.SkipCutscene.Value)
-            return;
-
         if (fsm is not { FsmName: "Cutscene Control", name: "door_act3_wakeUp" }) 
             return;
 
@@ -184,11 +134,8 @@ internal static class FsmCutscene
         fsm.GetState("Get Up")!.GetFirstActionOfType<Wait>()!.time = 0.5f;
     }
 
-    internal static void DivingBell(PlayMakerFSM fsm)
+    public static void DivingBell(PlayMakerFSM fsm)
     {
-        if (!Configs.SkipCutscene.Value)
-            return;
-
         if (fsm is { FsmName: "Dialogue", name: "Wake Up Scene", gameObject.scene.name: "Room_Diving_Bell_Abyss"})
         {
             fsm.ChangeTransition("Wait", FsmEvent.Finished.Name, "Fade Up");
@@ -240,9 +187,9 @@ internal static class FsmCutscene
         }
     }
 
-    internal static void CitadelEntrance(PlayMakerFSM fsm)
+    public static void CitadelEntrance(PlayMakerFSM fsm)
     {
-        if (!Configs.SkipCutscene.Value || fsm is not { FsmName: "Cutscene Control", name: "right_cutsceneEntry" })
+        if (fsm is not { FsmName: "Cutscene Control", name: "right_cutsceneEntry" })
             return;
 
         fsm.ChangeTransition("State 1", "FINISH ENTRY", "Fade In");

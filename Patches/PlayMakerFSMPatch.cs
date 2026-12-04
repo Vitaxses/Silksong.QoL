@@ -9,38 +9,32 @@ internal static class PlayMakerFSMPatch
     // Feel free to ignore nullity checks as they will be caught here
     private static readonly Action<PlayMakerFSM>[] edits =
     [
-        FsmFasterBoss.FasterBoss,
-        FasterNpc.FasterNPC,
+        FasterBoss.All,
+        FasterNPC.All,
+
         Bellway.BellBeast,
         Bellway.Toll,
+        
+        BeastlingCall.All,
+        
         Ventrica.Tube,
         Ventrica.Toll,
+        
         FsmLiftControl.Lift,
-        BeastlingCall.SilkSpecials,
-        BeastlingCall.Beastlings,
-        BeastlingCall.Needolin,
-        FsmCutscene.Pinstress,
-        FsmCutscene.Doctor,
-        FsmCutscene.Seamstress,
-        FsmCutscene.Plinney,
-        FsmCutscene.LastDive,
-        FsmCutscene.Lace2,
-        FsmCutscene.FleaTravel,
-        FsmCutscene.ShermaAct3Intro,
-        FsmCutscene.DivingBell,
-        FsmCutscene.CitadelEntrance,
-        DreamCutscene.Widow,
-        DreamCutscene.FirstSinner,
-        DreamCutscene.MemoryThread,
-        DreamCutscene.SilkHeart,
+
+        AbilityCutscene.All,
+        FSMEdits.Cutscene.All,
+        DreamCutscene.All,
+        
         ToolPatch.Scuttlebrace,
+        
         Abilities.NeedleStrike,
         Abilities.Bind,
         Abilities.FaydownNeedolinCheck,
+        
         SkipWeakness.SkipWeaknessPatch,
-        FastMenu.ShopUI,
-        FastMenu.GetMapPrompt,
-        FastMenu.QuestUIPrompt,
+        
+        FastMenu.All,
     ];
 
     [HarmonyPostfix]

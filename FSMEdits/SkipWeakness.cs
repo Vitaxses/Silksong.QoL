@@ -1,8 +1,8 @@
 namespace QoL.FSMEdits;
 
-internal static class SkipWeakness
+public static class SkipWeakness
 {
-    internal static void SkipWeaknessPatch(PlayMakerFSM fsm)
+    public static void SkipWeaknessPatch(PlayMakerFSM fsm)
     {
         if (!Configs.SkipWeakness.Value)
             return;
@@ -12,11 +12,7 @@ internal static class SkipWeakness
             Plugin.Logger.LogDebug("Modifying Churchkeeper Dialogue");
             PlayerData.instance.churchKeeperIntro = true;
             fsm.ChangeTransition("Pause", FsmEvent.Finished.Name, "Set End");
-            fsm.GetState("Set End")!.AddMethod(
-            (action) =>
-            {
-                fsm.SendEvent("GET ITEM MSG END");
-            });
+            fsm.GetState("Set End")!.AddMethod((action) => fsm.SendEvent("GET ITEM MSG END"));
         } 
         
         else if (fsm is { name: "Weakness Scene", FsmName: "Control" })

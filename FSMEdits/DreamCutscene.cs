@@ -1,53 +1,40 @@
 namespace QoL.FSMEdits;
 
-internal static class DreamCutscene
+public static class DreamCutscene
 {
-    internal static void Widow(PlayMakerFSM fsm)
+    public static void All(PlayMakerFSM fsm)
     {
         if (!Configs.SkipDreamCutscene.Value)
             return;
 
-        if (fsm is { FsmName: "Control", name: "Spinner Boss" })
-        {
-            if (!Configs.SkipDreamCutsceneFully.Value)
-            {
-                return;
-            }
+        Widow(fsm);
+        FirstSinner(fsm);
+        MemorySkipCutscene(fsm);
+        MemoryThread(fsm);
+        SilkHeart(fsm);
+    }
 
+    public static void Widow(PlayMakerFSM fsm)
+    {
+        if (fsm is { FsmName: "Control", name: "Spinner Boss" } && Configs.SkipDreamCutsceneFully.Value)
             fsm.GetState("To Memory Scene")!.GetFirstActionOfType<BeginSceneTransition>()!.sceneName = fsm.gameObject.scene.name;
-        }
 
         if (fsm is { FsmName: "Wake Up", name: "door_wakeOnGround", gameObject.scene.name: "Belltown_Shrine" })
-        {
-            fsm.AddMethod("Regain Control", _ =>
-            {
-                PlayerData.instance.disableInventory = false;
-            });
-        }
+            fsm.AddMethod("Regain Control", _ => PlayerData.instance.disableInventory = false);
 
         if (fsm.gameObject.scene.name != "Memory_Needolin")
             return;
 
         if (fsm is { FsmName: "Memory Control" })
-        {
             fsm.ChangeTransition("End Pause", FsmEvent.Finished.Name, "Wait");
-        }
-
-        MemorySkipCutscene(fsm);
+        else
+            MemorySkipCutscene(fsm);
     }
 
-    internal static void FirstSinner(PlayMakerFSM fsm)
+    public static void FirstSinner(PlayMakerFSM fsm)
     {
-        if (!Configs.SkipDreamCutscene.Value)
-            return;
-
-        if (fsm is { FsmName: "Inspection", name: "Shrine First Weaver NPC" })
+        if (fsm is { FsmName: "Inspection", name: "Shrine First Weaver NPC" } && Configs.SkipDreamCutsceneFully.Value)
         {
-            if (!Configs.SkipDreamCutsceneFully.Value)
-            {
-                return;
-            }
-
             FsmState toMemoryState = fsm.GetState("To First Sinner Memory")!;
             toMemoryState.GetFirstActionOfType<BeginSceneTransition>()!.sceneName = fsm.gameObject.scene.name;
             toMemoryState.GetFirstActionOfType<Wait>()!.time = 1.5f;
@@ -71,28 +58,26 @@ internal static class DreamCutscene
             return;
 
         if (fsm is { FsmName: "Memory Control" })
-        {
             fsm.ChangeTransition("End Pause", FsmEvent.Finished.Name, "Get Rune Bomb");
-        }
-
-        MemorySkipCutscene(fsm);
+        else
+            MemorySkipCutscene(fsm);
     }
 
-    internal static void MemorySkipCutscene(PlayMakerFSM fsm)
+    public static void MemorySkipCutscene(PlayMakerFSM fsm)
     {
-        if (fsm is { FsmName: "Control", name: "memory_orb_inspect" })
-        {
-            fsm.ChangeTransition("Fade To Black", FsmEvent.Finished.Name, "End Memory");
-        }
-    }
-    
-    internal static void MemoryThread(PlayMakerFSM fsm)
-    {
-        if (!Configs.SkipDreamCutscene.Value)
+        if (fsm is not { FsmName: "Control", name: "memory_orb_inspect" })
             return;
 
+        Plugin.Logger.LogDebug("Modifying memory cutscene");
+        fsm.ChangeTransition("Fade To Black", FsmEvent.Finished.Name, "End Memory");
+    }
+    
+    public static void MemoryThread(PlayMakerFSM fsm)
+    {
         if (fsm is { FsmName: "FSM", name: "thread_memory" })
         {
+            Plugin.Logger.LogDebug("Modifying deep memory thread");
+
             fsm.ChangeTransition("Burst? Hold.", "TRUE", "Deep Memory Enter Fall");
 
             FsmState collapseState = fsm.GetState("Collapse")!;
@@ -100,20 +85,16 @@ internal static class DreamCutscene
             {
                 time = 0.7f
             });
+
             collapseState.DisableActionsOfType<ListenForAnimationEvent>();
         } 
         
         else if (fsm is { FsmName: "To Memory", name: "Memory Group" })
-        {
             fsm.GetState("Transition Scene")!.GetFirstActionOfType<ScreenFader>()!.duration = 0.3f;
-        }
     }
 
-    internal static void SilkHeart(PlayMakerFSM fsm)
+    public static void SilkHeart(PlayMakerFSM fsm)
     {
-        if (!Configs.SkipDreamCutscene.Value)
-            return;
-        
         if (fsm.FsmName == "Memory Control" && fsm.gameObject.scene.name.StartsWith("Memory_Silk_Heart"))
         {
             fsm.GetState("To White")!.GetFirstActionOfType<Wait>()!.time = 1f;
@@ -130,6 +111,8 @@ internal static class DreamCutscene
 
         if (scene != "Bone_05" && scene != "Ward_02" && scene != "Song_Tower_01")
             return;
+
+        Plugin.Logger.LogDebug("Modifying Silk Heart");
 
         fsm.GetState("Set Data")!.AddMethod((action) =>
         {

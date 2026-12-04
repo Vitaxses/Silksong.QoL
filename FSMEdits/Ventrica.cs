@@ -1,13 +1,13 @@
 ﻿namespace QoL.FSMEdits;
 
-internal static class Ventrica
+public static class Ventrica
 {
-    private static bool IsInVentricaScene(Component component) =>
+    public static bool IsInVentricaScene(Component component) =>
         FastTravelScenes._tubeScenes.ContainsValue(
             GameManager.InternalBaseSceneName(component.gameObject.scene.name)
         );
 
-    internal static void Tube(PlayMakerFSM fsm)
+    public static void Tube(PlayMakerFSM fsm)
     {
         if (fsm is not { FsmName: "Tube Travel", name: "City Travel Tube" } || !IsInVentricaScene(fsm))
             return;
@@ -39,7 +39,7 @@ internal static class Ventrica
         }
     }
 
-    internal static void Toll(PlayMakerFSM fsm)
+    public static void Toll(PlayMakerFSM fsm)
     {
         if (!Configs.FasterVentricaBuy.Value)
             return;

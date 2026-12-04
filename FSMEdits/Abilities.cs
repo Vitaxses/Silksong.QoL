@@ -1,8 +1,8 @@
 ﻿namespace QoL.FSMEdits;
 
-internal static class Abilities
+public static class Abilities
 {
-    internal static void NeedleStrike(PlayMakerFSM fsm)
+    public static void NeedleStrike(PlayMakerFSM fsm)
     {
         if (!Configs.BeastBoosts.Value || fsm is not { FsmName: "Nail Arts"})
             return;
@@ -27,7 +27,7 @@ internal static class Abilities
         });
     }
 
-    internal static void Bind(PlayMakerFSM fsm)
+    public static void Bind(PlayMakerFSM fsm)
     {
         if (fsm is not { name: "Hero_Hornet(Clone)", FsmName: "Bind" })
             return;
@@ -49,7 +49,7 @@ internal static class Abilities
         }, 0);
     }
 
-    internal static void FaydownNeedolinCheck(PlayMakerFSM fsm)
+    public static void FaydownNeedolinCheck(PlayMakerFSM fsm)
     {
         if (!Configs.RemoveFaydownNeedolinCheck.Value || fsm is not { FsmName: "DJ Get Sequence"})
             return;

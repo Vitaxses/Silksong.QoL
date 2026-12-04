@@ -2,9 +2,9 @@ using PD = PlayerData;
 
 namespace QoL.FSMEdits;
 
-public static class FsmFasterBoss
+public static class FasterBoss
 {
-    internal static void FasterBoss(PlayMakerFSM fsm) 
+    public static void All(PlayMakerFSM fsm) 
     {
         if (!Configs.FasterBossLoad.Value)
             return;
@@ -18,20 +18,22 @@ public static class FsmFasterBoss
         FasterCraggler(fsm);
     }
 
-    private static void FasterCraggler(PlayMakerFSM fsm)
+    public static void FasterCraggler(PlayMakerFSM fsm)
     {
         if (fsm is not { FsmName: "Control", name: "Roof Crab" })
             return;
 
+        Plugin.Logger.LogDebug("Modifying Craggler boss FSM");
+
         fsm.ChangeTransition("Meet?", "ROAR", "Attack Antic");
     }
 
-    private static void FasterUnravelled(PlayMakerFSM fsm)
+    public static void FasterUnravelled(PlayMakerFSM fsm)
     {
         if (fsm is not { FsmName: "Control", name: "Boss Scene", gameObject.scene.name: "Ward_02_boss"})
             return;
 
-        Plugin.Logger.LogDebug("Modifying TheUnravelled Boss FSM");
+        Plugin.Logger.LogDebug("Modifying The Unravelled boss FSM");
 
         FsmState state = fsm.GetState("Arena Start")!;
         state.DisableAction(2); // GetPlayerDataBool
@@ -49,7 +51,7 @@ public static class FsmFasterBoss
         fsm.GetState("P3 Pause")!.DisableAction(0); // Wait
     }
 
-    internal static void FasterLastJudge(PlayMakerFSM fsm)
+    public static void FasterLastJudge(PlayMakerFSM fsm)
     {
         if (fsm.FsmName != "Control" || fsm.gameObject.scene.name != "Coral_Judge_Arena")
             return;
@@ -58,11 +60,12 @@ public static class FsmFasterBoss
             && PD.instance.bellShrineGreymoor && PD.instance.bellShrineShellwood && PD.instance.bellShrineWilds)
         {
             fsm.ChangeTransition("Init", "UNENCOUNTERED", "Encountered");
-            Plugin.Logger.LogDebug("Modifying LastJudge Boss Door FSM");
+            Plugin.Logger.LogDebug("Modifying Last Judge Boss Door FSM");
         }
             
-        else if (fsm.name == "Last Judge") {
-            Plugin.Logger.LogDebug("Modifying LastJudge Boss FSM");
+        else if (fsm.name == "Last Judge") 
+        {
+            Plugin.Logger.LogDebug("Modifying Last Judge boss FSM");
 
             fsm.GetState("Intro Roar")!.AddMethod((action) =>
             {
@@ -71,14 +74,14 @@ public static class FsmFasterBoss
         }
     }
 
-    internal static void FasterLace(PlayMakerFSM fsm)
+    public static void FasterLace(PlayMakerFSM fsm)
     {
         if (fsm.FsmName != "Control")
             return;
         
         if (fsm.gameObject is { name: "Lace Boss1", scene.name: "Bone_East_12" })
         {
-            Plugin.Logger.LogDebug("Modifying Lace1 Boss FSM");
+            Plugin.Logger.LogDebug("Modifying Lace1 boss FSM");
 
             fsm.InsertAction("Encountered?", new HutongGames.PlayMaker.Actions.SetPlayerDataBool()
             {
@@ -89,7 +92,7 @@ public static class FsmFasterBoss
         
         else if (fsm.gameObject is { name: "Intro Control", scene.name: "Abyss_Cocoon" })
         {
-            Plugin.Logger.LogDebug("Modifying LostLace Boss FSM");
+            Plugin.Logger.LogDebug("Modifying Lost Lace boss FSM");
 
             fsm.ChangeTransition("Check Encountered", FsmEvent.Finished.Name, "Encountered");
         }
@@ -104,12 +107,12 @@ public static class FsmFasterBoss
         }
     }
 
-    internal static void FasterGMS(PlayMakerFSM fsm) 
+    public static void FasterGMS(PlayMakerFSM fsm) 
     {
         if (fsm is not { FsmName: "First Challenge", name: "Intro Sequence", gameObject.scene.name: "Cradle_03" })
             return;
 
-        Plugin.Logger.LogDebug("Modifying GMS Boss FSM");
+        Plugin.Logger.LogDebug("Modifying GMS boss FSM");
     
         fsm.GetFirstActionOfType<Wait>("Wait For Beat End")!.time = 0.5f;
         fsm.GetFirstActionOfType<AnimatorPlay>("Burst Anim")!.normalizedTime = 5f;
@@ -118,11 +121,11 @@ public static class FsmFasterBoss
         fsm.GetFirstActionOfType<Wait>("Intro Shake")!.time = 1f;
     }
     
-    internal static void FasterTrobbio(PlayMakerFSM fsm)
+    public static void FasterTrobbio(PlayMakerFSM fsm)
     {
         if (fsm is { FsmName: "Control", name: "Trobbio" })
         {
-            Plugin.Logger.LogDebug("Modifying Trobbio Boss FSM");
+            Plugin.Logger.LogDebug("Modifying Trobbio boss FSM");
 
             fsm.ChangeTransition("Init", FsmEvent.Finished.Name, "Wait Refight");
             fsm.GetState("Start Pause")!.DisableAction(0); // Wait
@@ -131,7 +134,7 @@ public static class FsmFasterBoss
 
         else if (fsm is { FsmName: "Control", name: "Tormented Trobbio" })
         {
-            Plugin.Logger.LogDebug("Modifying TormentedTrobbio Boss FSM");
+            Plugin.Logger.LogDebug("Modifying Tormented Trobbio boss FSM");
             
             fsm.ChangeTransition("State", "MEET", "Start Pause");
             fsm.GetState("State")!.DisableAction(1); // GetPlayerDataBool
@@ -145,12 +148,12 @@ public static class FsmFasterBoss
         }
     }
     
-    internal static void FasterWidow(PlayMakerFSM fsm)
+    public static void FasterWidow(PlayMakerFSM fsm)
     {
         if (fsm is not { FsmName: "Control", name: "Boss Scene", gameObject.scene.name: "Belltown_Shrine" })
             return;
             
-        Plugin.Logger.LogDebug("Modifying Widow Boss FSM");
+        Plugin.Logger.LogDebug("Modifying Widow boss FSM");
 
         fsm.ChangeTransition("Check State", "UNENCOUNTERED", "State 1");
         fsm.GetState("Spinner Look")!.DisableAction(2); // Wait
