@@ -50,10 +50,10 @@ public static class BeastlingCall
         // Needolin SubFSM
         Fsm fsm = fsmSilkSpecials.GetFirstActionOfType<RunFSM>("Needolin Sub")!.fsmTemplateControl.RunFsm;
 
-        fsm.GetAction<BoolTestDelay>("Needolin FT Wait", 4)!.delay = 0f;
-        fsm.GetAction<Wait>("Can Fast Travel?", 1)!.time = 0f;
+        fsm.GetLastActionOfType<BoolTestDelay>("Needolin FT Wait")!.delay = 0f;
+        fsm.GetFirstActionOfType<Wait>("Can Fast Travel?")!.time = 0f;
 
-        fsm.GetAction<Wait>("Needolin FT Antic", 5)!.time = // Originally 3f
+        fsm.GetFirstActionOfType<Wait>("Needolin FT Antic")!.time = // Originally 3f
             Configs.FasterBeastlingCall.Value == Configs.BeastlingCallMode.Skip ? 0f : 1.5f;
     }
 }

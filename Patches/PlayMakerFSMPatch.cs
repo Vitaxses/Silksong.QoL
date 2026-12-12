@@ -16,6 +16,8 @@ internal static class PlayMakerFSMPatch
         Bellway.Toll,
         
         BeastlingCall.All,
+
+        Submarine.Sub,
         
         Ventrica.Tube,
         Ventrica.Toll,

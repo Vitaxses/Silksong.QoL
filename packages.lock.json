@@ -53,21 +53,21 @@
       },
       "Silksong.GameLibs": {
         "type": "Direct",
-        "requested": "[*-*, )",
-        "resolved": "1.2.0-silksong1.0.30000",
-        "contentHash": "2JPRsmFO5dBwLeIHA3kLlEYtu4BQ0Swdp3E4+J35IQGEujW3npMPot83BvY9wd3N7/Ycy2IfWilWC7fx6Sa3bg=="
+        "requested": "[1.2.0-silksong1.1.33339, )",
+        "resolved": "1.2.0-silksong1.1.33339",
+        "contentHash": "mgoSlRO4Tsd622xwqGG/NapeSpVV+I3Fs2AwGuslqu8otZuUdhqFygrc/eZqRboGnBsM0+ApxqHi5ldT821yIg=="
       },
       "Silksong.ModMenu": {
         "type": "Direct",
-        "requested": "[0.7.6, )",
-        "resolved": "0.7.6",
-        "contentHash": "gr4xgZV7cFbdJ4vkkHoZmEMZA3iwv1rzpRe9c8EOnRDd90Jnmu8VLaaDIWyUV9sLPjMvHjD1748hUDkWZdT3YA==",
+        "requested": "[1.0.0, )",
+        "resolved": "1.0.0",
+        "contentHash": "hH3JHE+zZD4/RguaxaI4xfSErk2uJWHWjLlSCHr0w4696502kKIeRyAiuITGvzvEnqM6hQShMpKpLlrSIoeb3Q==",
         "dependencies": {
           "BepInEx.Core": "5.4.21",
           "HarmonyX": "2.9.0",
-          "Microsoft.CodeAnalysis.Analyzers": "4.14.0",
+          "Microsoft.CodeAnalysis.Analyzers": "5.12.0",
           "Microsoft.CodeAnalysis.CSharp": "4.8.0",
-          "MonoDetour": "0.7.15",
+          "MonoDetour": "0.7.18",
           "Silksong.UnityHelper": "1.2.0",
           "UnityEngine.Modules": "6000.0.50"
         }
@@ -85,8 +85,8 @@
       },
       "Microsoft.CodeAnalysis.Analyzers": {
         "type": "Transitive",
-        "resolved": "4.14.0",
-        "contentHash": "fCj+MzjJxN/4iYAz7JPLONGKeTomaZNzx4UgGA0AerTrx4Ou6Rw2J5YF4V51vWW+aSQSCv1nnAkCZUw5Z9+3zw=="
+        "resolved": "5.12.0",
+        "contentHash": "9tqr42A8A0CdhIJylAW9/Ca6Bd+kZPXQbWVBxl5CaklvUIdjdN1jYKsmCNvW1GsvnJalug4kfvFPsW17wjhCGA=="
       },
       "Microsoft.CodeAnalysis.Common": {
         "type": "Transitive",
@@ -127,8 +127,8 @@
       },
       "MonoDetour": {
         "type": "Transitive",
-        "resolved": "0.7.15",
-        "contentHash": "7Ges3MvU0KbFb6kiV/v4EQTGEDcENlYAJlxzaUWCrenJwIBFy65Ebr4yj4AdbASQfMt6zailCAbBSdeXphmmaA==",
+        "resolved": "0.7.18",
+        "contentHash": "7Xsp+I8e2gaB30mG3gl5a5nokZ8nzWw854s9vWXy3XVLek/mZc1qja2Zyd9v5kHvWGVw3ERZ+xj6lXGGCxL3XA==",
         "dependencies": {
           "MonoMod.RuntimeDetour": "21.12.13.1"
         }

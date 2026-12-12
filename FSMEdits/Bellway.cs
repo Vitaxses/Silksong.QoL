@@ -59,7 +59,7 @@ public static class Bellway
             fsm.ChangeTransition("First Enter?", FsmEvent.Finished.Name, "Idle");
         }
             
-        // So for some reason even if every bellway config is off the hud still doesnt works
+        // For some reason even if every bellway config is off the hud still vanishes - Might be false?
         fsm.AddMethod("Wait Finished Entering", (_) => {
             if (!HudCanvas.IsVisible) {
                 // Why TC

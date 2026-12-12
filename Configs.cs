@@ -12,6 +12,9 @@ public static class Configs
     public static ConfigEntry<bool> BellBeastAlwaysReady { get; private set; } = null!;
     public static ConfigEntry<BeastlingCallMode> FasterBeastlingCall { get; private set; } = null!;
     public static ConfigEntry<bool> BellBeastFling { get; private set; } = null!;
+    
+    public static ConfigEntry<SubmarineSpawnAnim> SubmarineNoFlingAnim { get; private set; } = null!;
+    public static ConfigEntry<bool> FasterSubmarineAnimations { get; private set; } = null!;
 
     public static ConfigEntry<bool> FasterVentricaTravel { get; private set; } = null!;
     public static ConfigEntry<bool> FasterVentricaBuy { get; private set; } = null!;
@@ -20,6 +23,7 @@ public static class Configs
     public static ConfigEntry<bool> FasterSeamstress { get; private set; } = null!;
     public static ConfigEntry<bool> FasterShakra { get; private set; } = null!;
     public static ConfigEntry<bool> FasterLaceAct2 { get; private set; } = null!;
+    public static ConfigEntry<bool> SkipCaptainOceanRise { get; private set; } = null!;
     public static ConfigEntry<FastCogworkStatues> FasterCogworkStatues { get; private set; } = null!;
     public static ConfigEntry<bool> FasterVaultkeeper { get; private set; } = null!;
     public static ConfigEntry<bool> FasterMelodyObtain { get; private set; } = null!;
@@ -55,6 +59,7 @@ public static class Configs
 
     public const string TrackerSection = "Tracker Modules";
     public const string BellwaySection = "Bellway Modules";
+    public const string SubmarineSection = "Seaswimmer Modules";
     public const string VentricaSection = "Ventrica Modules";
     public const string NPCSection = "NPC Modules";
     public const string NPCIntroSection = "Intro Modules";
@@ -65,54 +70,59 @@ public static class Configs
 
     internal static void Bind(ConfigFile config)
     {   
-        FleaTracked = config.Bind(TrackerSection, "Count Fleas", false, "Counts saved fleas");
+        FleaTracked = config.Bind(TrackerSection, "Count Fleas", false, "Counts saved fleas.");
+        // Fishing maybe?
         
-        FasterBellwayTravel = config.Bind(BellwaySection, "Faster Bellway Travel Animation", true, "Speeds up arrival and departure animations for Bellway travel");
-        FasterBellwayBuy = config.Bind(BellwaySection, "Faster Bellway Purchase", true, "Speeds up the animation when buying Bellway stations and calls the Bell Beast afterwards");
-        NoBellBeastSleep = config.Bind(BellwaySection, "Bell Beast Always Awake", true, "Keeps the Bell Beast always awake");
-        BellBeastAlwaysReady = config.Bind(BellwaySection, "Bell Beast Always Ready", false, "Makes the Bell Beast always ready at your location");
-        BellBeastFling = config.Bind(BellwaySection, "Bell Beast Fling Control", false, "Control the direction you're flung when your ride ends");
+        FasterBellwayTravel = config.Bind(BellwaySection, "Faster Bellway Travel Animation", true, "Speeds up arrival and departure animations for Bellway travel.");
+        FasterBellwayBuy = config.Bind(BellwaySection, "Faster Bellway Purchase", true, "Speeds up the animation when buying Bellway stations and calls Bell Beast afterwards.");
+        NoBellBeastSleep = config.Bind(BellwaySection, "Bell Beast Always Awake", true, "Keeps Bell Beast always awake.");
+        BellBeastAlwaysReady = config.Bind(BellwaySection, "Bell Beast Always Ready", false, "Makes Bell Beast always ready at your location.");
+        BellBeastFling = config.Bind(BellwaySection, "Bell Beast Fling Control", false, "Control the direction you're flung when your ride ends.");
 
-        FasterBeastlingCall = config.Bind(BellwaySection, "Faster Beastling Call", BeastlingCallMode.Faster, "Speeds up Beastling call performance and travel");
+        FasterBeastlingCall = config.Bind(BellwaySection, "Faster Beastling Call", BeastlingCallMode.Faster, "Speeds up Beastling call performance and travel.");
 
-        FasterVentricaTravel = config.Bind(VentricaSection, "Faster Ventrica Travel Animation", true, "Speeds up arrival and departure animations for Ventrica travel");
-        FasterVentricaBuy = config.Bind(VentricaSection, "Faster Ventrica Purchase", true, "Speeds up the animation when buying Ventrica stations");
+        SubmarineNoFlingAnim = config.Bind(SubmarineSection, "Hero Spawn Mode", SubmarineSpawnAnim.Outside);
+        FasterSubmarineAnimations = config.Bind(SubmarineSection, "Faster Animations", true, "Speeds up arrival and departure animations.");
 
-        FasterCaretaker = config.Bind(NPCIntroSection, "Caretaker", true, "");
-        FasterSeamstress = config.Bind(NPCIntroSection, "Seamstress", true, "");
-        FasterShakra = config.Bind(NPCIntroSection, "Shakra", true, "");
-        FasterLaceAct2 = config.Bind(NPCIntroSection, "Lace Act 2 Entrance", true, "");
-        FasterCogworkStatues = config.Bind(NPCIntroSection, "Cogwork Statues Mode", FastCogworkStatues.None, "");
-        FasterVaultkeeper = config.Bind(NPCIntroSection, "Vaultkeeper Cardinius", true, "");
-        FasterMelodyObtain = config.Bind(NPCIntroSection, "Melody Obtain", false, "");
+        FasterVentricaTravel = config.Bind(VentricaSection, "Faster Ventrica Travel Animation", true, "Speeds up arrival and departure animations for Ventrica travel.");
+        FasterVentricaBuy = config.Bind(VentricaSection, "Faster Ventrica Purchase", true, "Speeds up the animation when buying Ventrica stations.");
 
-        FasterBossLoad = config.Bind(NPCSection, "Faster Boss Start", false, "Removes first-time events for bosses");
+        FasterCaretaker = config.Bind(NPCIntroSection, "Caretaker", true);
+        FasterSeamstress = config.Bind(NPCIntroSection, "Seamstress", true);
+        FasterShakra = config.Bind(NPCIntroSection, "Shakra", true);
+        FasterLaceAct2 = config.Bind(NPCIntroSection, "Lace Act 2 Entrance", true);
+        SkipCaptainOceanRise = config.Bind(NPCIntroSection, "Captain Blueblood", true);
+        FasterCogworkStatues = config.Bind(NPCIntroSection, "Cogwork Statues Mode", FastCogworkStatues.None);
+        FasterVaultkeeper = config.Bind(NPCIntroSection, "Vaultkeeper Cardinius", true);
+        FasterMelodyObtain = config.Bind(NPCIntroSection, "Melody Obtain", false);
+
+        FasterBossLoad = config.Bind(NPCSection, "Faster Boss Start", false, "Removes first-time events for bosses.");
         
-        PinPogo = config.Bind(ToolPogoSection, "Pimpillo Pogo", false, "");
-        OldDelversDrillSnareSetter = config.Bind(ToolPogoSection, "Old Delvers Drill & Snare Setter", false, "");
+        PinPogo = config.Bind(ToolPogoSection, "Pinpogo", false);
+        OldDelversDrillSnareSetter = config.Bind(ToolPogoSection, "Old Delvers Drill & Snare Setter", false);
 
-        OldFloat = config.Bind(OldPatchSection, "Drifters Cloak Override", false, "Re-adds float override input (Down + Jump)");
-        CloaklessClawline = config.Bind(OldPatchSection, "Cloakless Clawline", false, "Makes it so the Clawline is obtainable without the Drifter's Cloak");
-        BeastBoosts = config.Bind(OldPatchSection, "Beast Boosts", false, "Makes it so the Beast's Crest Needle Art occasionally grants extra height");
-        BindDashRefresh = config.Bind(OldPatchSection, "Bind Dash Refresh", false, "Adds the bind dash refresh speedtech");
-        OldMist = config.Bind(OldPatchSection, "Old Mist", false, "Enables room juggling in the Mist");
-        LeverSkips = config.Bind(OldPatchSection, "Lever Skips", false, "Allows certain levers to be hit through walls");
-        OldScuttlebrace = config.Bind(OldPatchSection, "Old Scuttlebrace", false, "Allows Scuttlebrace wall-jumping off unclingable walls");
-        TrobbioSkip = config.Bind(OldPatchSection, "Trobbio Skip", false, "Allows the slide platforms in Whispering Vaults to be hit with tools");
-        RemoveFaydownNeedolinCheck = config.Bind(OldPatchSection, "Faydown Cloak Without Needolin", false, "Allows getting the Faydown Cloak without the Needolin");
-        OldPutrifiedPlanks = config.Bind(OldPatchSection, "Old Putrified Ducts Planks", false, "Allows certain tools to break the planks between Bilewater and Putrified Ducts");
+        OldFloat = config.Bind(OldPatchSection, "Drifters Cloak Override", false, "Re-adds float override input (Down + Jump).");
+        CloaklessClawline = config.Bind(OldPatchSection, "Cloakless Clawline", false, "Makes Clawline obtainable without the Drifter's Cloak.");
+        BeastBoosts = config.Bind(OldPatchSection, "Beast Boosts", false, "Makes it so the Beast's Crest Needle Art occasionally grants extra height.");
+        BindDashRefresh = config.Bind(OldPatchSection, "Bind Dash Refresh", false, "Adds the bind dash refresh speedtech.");
+        OldMist = config.Bind(OldPatchSection, "Old Mist", false, "Enables room juggling in the Mist.");
+        LeverSkips = config.Bind(OldPatchSection, "Lever Skips", false, "Allows certain levers to be hit through walls.");
+        OldScuttlebrace = config.Bind(OldPatchSection, "Old Scuttlebrace", false, "Allows Scuttlebrace wall-jumping off unclingable walls.");
+        TrobbioSkip = config.Bind(OldPatchSection, "Trobbio Skip", false, "Allows the slide platforms in Whispering Vaults to be hit with tools.");
+        RemoveFaydownNeedolinCheck = config.Bind(OldPatchSection, "Faydown Cloak Without Needolin", false, "Allows getting the Faydown Cloak without the Needolin.");
+        OldPutrifiedPlanks = config.Bind(OldPatchSection, "Old Putrified Ducts Planks", false, "Allows certain tools to break the planks between Bilewater and Putrified Ducts.");
 
-        SkipCutscene = config.Bind(CutsceneSection, "Skip Cutscenes", true, "Skips cutscenes");
-        SkipAbilityCutscene = config.Bind(CutsceneSection, "Skip Ability Cutscenes", false, "Skips ability pickup cutscenes");
-        SkipDreamCutscene = config.Bind(CutsceneSection, "Skip Dream Cutscenes", true, "Skips dream cutscenes (Needolin & First Sinner)");
-        SkipDreamCutsceneFully = config.Bind(CutsceneSection, "Fully Skip Dream Scenes", false, "Skips dream scenes entirely");
-        SkipTutorialToolMsg = config.Bind(CutsceneSection, "Skip Tool Pickup Tutorial", true, "Skips the first tool pickup tutorial");
-        SkipWeakness = config.Bind(CutsceneSection, "Skip Weakness", true, "Removes weakness scenes");
+        SkipCutscene = config.Bind(CutsceneSection, "Skip Cutscenes", true, "Skips cutscenes.");
+        SkipAbilityCutscene = config.Bind(CutsceneSection, "Skip Ability Cutscenes", false, "Skips ability pickup cutscenes.");
+        SkipDreamCutscene = config.Bind(CutsceneSection, "Skip Dream Cutscenes", true, "Skips dream cutscenes (Needolin & First Sinner).");
+        SkipDreamCutsceneFully = config.Bind(CutsceneSection, "Fully Skip Dream Scenes", false, "Skips dream scenes entirely.");
+        SkipTutorialToolMsg = config.Bind(CutsceneSection, "Skip Tool Pickup Tutorial", true, "Skips the first tool pickup tutorial.");
+        SkipWeakness = config.Bind(CutsceneSection, "Skip Weakness", true, "Removes weakness scenes.");
 
-        InstantLevers = config.Bind(FastSection, "Instant Levers", true, "Removes the delay when hitting a lever");
-        InstantText = config.Bind(FastSection, "Instant Text", true, "Makes text reveal speed instant");
-        FasterLifts = config.Bind(FastSection, "Lift Speed", LiftSpeed.Fast, "Adjusts lift speed");
-        FastUI = config.Bind(FastSection, "Fast Menu", true, "Removes the menu fade delay");
+        InstantLevers = config.Bind(FastSection, "Instant Levers", true, "Removes the delay when hitting a lever.");
+        InstantText = config.Bind(FastSection, "Instant Text", true, "Makes text reveal speed instant.");
+        FasterLifts = config.Bind(FastSection, "Lift Speed", LiftSpeed.Fast, "Adjusts lift speed.");
+        FastUI = config.Bind(FastSection, "Fast Menu", true, "Removes the menu fade delay.");
     }
 
     public enum FastCogworkStatues
@@ -136,5 +146,12 @@ public static class Configs
         Vanilla,
         Faster,
         Skip
+    }
+
+    public enum SubmarineSpawnAnim
+    {
+        Vanilla,
+        Outside,
+        Inside
     }
 }

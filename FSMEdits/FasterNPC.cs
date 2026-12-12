@@ -7,6 +7,7 @@ public static class FasterNPC
         CogworkDancers(fsm);
         LaceCitadel(fsm);
         CogworkPuzzle(fsm);
+        OceanControl(fsm);
         
         if (fsm.FsmName != "Dialogue")
             return;
@@ -16,6 +17,14 @@ public static class FasterNPC
         Shakra(fsm);
         Vaultkeeper(fsm);
         LastConductor(fsm);
+    }
+
+    public static void OceanControl(PlayMakerFSM fsm)
+    {
+        if (!Configs.SkipCaptainOceanRise.Value || fsm is not { gameObject.scene.name: "Bay_Treasure_Island", name: "Start Range", FsmName: "Control" })
+            return;
+
+        fsm.DisableActionsOfType<StartRoarEmitterV2>("Rumble Start");
     }
 
     public static void CogworkDancers(PlayMakerFSM fsm)

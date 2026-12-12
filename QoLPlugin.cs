@@ -3,7 +3,7 @@ using BepInEx.Logging;
 using FsmUtilPlugin = Silksong.FsmUtil.Plugin;
 using Silksong.ModMenu;
 using Silksong.ModMenu.Elements;
-using Silksong.ModMenu.Models;
+using Silksong.ModMenu.Models.Generated;
 
 namespace QoL;
 
@@ -23,8 +23,8 @@ public sealed partial class QoLPlugin : BaseUnityPlugin
 
         Configs.Bind(Config);
         harmony.PatchAll();
-        
-        Silksong.ModMenu.Registry.AddModMenu("QoL", Menu);
+
+        Registry.AddModMenu("QoL", Menu);
 
         Logger.LogInfo($"Plugin {Name} ({Id}) v{Version} has loaded!");
     }
