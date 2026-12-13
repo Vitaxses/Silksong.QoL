@@ -16,6 +16,8 @@ A Quality of Life mod for Hollow Knight: Silksong
   + Bell Beast Always Awake
   + Bell Beast Always Ready At Your Location
   + Faster Beastling Call
+- Seaswimmer
+  + Faster Animations
 - Ventrica
   + Faster Travel Animations
   + Faster Ventrica Station Buy
