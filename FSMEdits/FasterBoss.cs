@@ -16,6 +16,7 @@ public static class FasterBoss
         FasterLastJudge(fsm);
         FasterUnravelled(fsm);
         FasterCraggler(fsm);
+        Plasmidia(fsm);
     }
 
     public static void FasterCraggler(PlayMakerFSM fsm)
@@ -72,6 +73,20 @@ public static class FasterBoss
                 PD.instance.encounteredLastJudge = true;
             });
         }
+    }
+    
+    public static void Plasmidia(PlayMakerFSM fsm)
+    {
+        if (fsm is not { FsmName: "Intro Sequence", name: "Boss Scene", gameObject.scene.name: "Bay_Cave_10" })
+            return;
+
+        Plugin.Logger.LogDebug("Modifying Plasmidia boss scene FSM");
+
+        var encountered = fsm.FindBoolVariable("Encountered")!;
+        fsm.InsertMethod("Start Rumble", () =>
+        {
+            encountered.Value = true;
+        }, 0);
     }
 
     public static void FasterLace(PlayMakerFSM fsm)

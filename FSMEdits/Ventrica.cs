@@ -17,12 +17,12 @@ public static class Ventrica
         if (Configs.FasterVentricaTravel.Value)
         {
             // Fast arrival
-            fsm.DisableAction("Tube Start Away", 3);
-            fsm.GetAction<SendEventByName>("Tube Start Away", 4)!
+            fsm.DisableAction("Tube Start Away", 4);
+            fsm.GetAction<SendEventByName>("Tube Start Away", 5)!
                 .sendEvent = "START OPEN";
             fsm.ChangeTransition("Start In Tube", FsmEvent.Finished.Name, "Break Items");
             fsm.AddTransition("Break Items", FsmEvent.Finished.Name, "Open");
-            fsm.DisableAction("Open", 3);
+            fsm.DisableAction("Open", 4);
             fsm.AddTransition("Open", FsmEvent.Finished.Name, "Hop Out Antic");
 
             // Fast departure
@@ -49,11 +49,9 @@ public static class Ventrica
 
         Plugin.Logger.LogDebug("Modifying Ventrica Toll FSM");
 
-        fsm.DisableAction("Retract Animation", 0);
-        fsm.AddLambdaMethod("Retract Animation", (finish) => {
-            fsm.GetComponent<Animator>().speed = 100f;
-            finish();
-        });
-        fsm.DisableAction("After Retract Pause", 1);
+        fsm.AddMethod("Retract Animation", () => fsm.GetComponent<Animator>().speed = 100f);
+        fsm.DisableActionsOfType<Wait>("After Retract Pause");
+
+        fsm.GetAction<PlayAudioEvent>("Retract Animation", 0)!.Enabled = false; // Pay dish retract audio
     }
 }
