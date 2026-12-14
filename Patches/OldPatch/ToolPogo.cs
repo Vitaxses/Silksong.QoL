@@ -9,24 +9,26 @@ internal static class TinkEffectPatch
     [HarmonyWrapSafe, HarmonyTranspiler]
     static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
+        byte hasNonBouncer = 12;
+        
         foreach (var code in instructions)
         {
             yield return code;
 
-            if (code.opcode == OpCodes.Stloc_S && ((LocalBuilder)code.operand).LocalIndex == 11)
+            if (code.opcode == OpCodes.Stloc_S && ((LocalBuilder)code.operand).LocalIndex == hasNonBouncer)
             {
-                yield return new CodeInstruction(OpCodes.Ldloc_S, (byte)11);
+                yield return new CodeInstruction(OpCodes.Ldloc_S, hasNonBouncer);
                 yield return new CodeInstruction(OpCodes.Ldarg_0);
                 yield return new CodeInstruction(OpCodes.Ldarg_1);
-                yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(TinkEffectPatch), nameof(OverrideFlag6)));
-                yield return new CodeInstruction(OpCodes.Stloc_S, (byte)11);
+                yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(TinkEffectPatch), nameof(HasNonBouncer)));
+                yield return new CodeInstruction(OpCodes.Stloc_S, hasNonBouncer);
             }
         }
     }
 
-    static bool OverrideFlag6(bool orig, TinkEffect tink, GameObject obj)
+    static bool HasNonBouncer(bool orig, TinkEffect tink, GameObject obj)
     {
-        //Plugin.Logger.LogDebug("TryDoTinkReactionNoDamager: orig: " + orig + " | Tink: " + tink.name + " | " + obj.name);
+        // Plugin.Logger.LogDebug("TryDoTinkReactionNoDamager: orig: " + orig + " | Tink: " + tink.name + " | " + obj.name);
 
         if (Configs.OldDelversDrillSnareSetter.Value && (obj.name == "Screw Attack Damager" || obj.name == "Snare Loop Damager"))
         {

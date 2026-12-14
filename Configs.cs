@@ -1,4 +1,5 @@
 ﻿using BepInEx.Configuration;
+using QoL.Patches.Fast;
 
 namespace QoL;
 
@@ -54,7 +55,7 @@ public static class Configs
 
     public static ConfigEntry<bool> InstantLevers { get; private set; } = null!;
     public static ConfigEntry<LiftSpeed> FasterLifts { get; private set; } = null!;
-    public static ConfigEntry<bool> InstantText { get; private set; } = null!;
+    public static ConfigEntry<TextSpeed> InstantText { get; private set; } = null!;
     public static ConfigEntry<bool> FastUI { get; private set; } = null!;
 
     public const string TrackerSection = "Tracker Modules";
@@ -120,9 +121,18 @@ public static class Configs
         SkipWeakness = config.Bind(CutsceneSection, "Skip Weakness", true, "Removes weakness scenes.");
 
         InstantLevers = config.Bind(FastSection, "Instant Levers", true, "Removes the delay when hitting a lever.");
-        InstantText = config.Bind(FastSection, "Instant Text", true, "Makes text reveal speed instant.");
+        InstantText = config.Bind(FastSection, "Text Speed", TextSpeed.Instant, "Changes text reveal speed.");
         FasterLifts = config.Bind(FastSection, "Lift Speed", LiftSpeed.Fast, "Adjusts lift speed.");
         FastUI = config.Bind(FastSection, "Fast Menu", true, "Removes the menu fade delay.");
+
+        InstantText.SettingChanged += (sender, args) =>
+        {
+            if (DialogueBox._instance != null)
+                DialogueBoxPatch.Postfix_Start(DialogueBox._instance);
+                
+            if (DialogueYesNoBox._instance != null)
+                DialogueYesNoBoxPatch.Postfix_Awake(DialogueYesNoBox._instance);
+        };
     }
 
     public enum FastCogworkStatues
@@ -153,5 +163,12 @@ public static class Configs
         Vanilla,
         Outside,
         Inside
+    }
+
+    public enum TextSpeed
+    {
+        Vanilla,
+        Faster,
+        Instant
     }
 }
