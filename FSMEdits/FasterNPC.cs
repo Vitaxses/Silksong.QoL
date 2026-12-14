@@ -17,6 +17,7 @@ public static class FasterNPC
         Shakra(fsm);
         Vaultkeeper(fsm);
         LastConductor(fsm);
+        Mergwin(fsm);
     }
 
     public static void OceanControl(PlayMakerFSM fsm)
@@ -25,6 +26,28 @@ public static class FasterNPC
             return;
 
         fsm.DisableActionsOfType<StartRoarEmitterV2>("Rumble Start");
+    }
+
+    public static void Mergwin(PlayMakerFSM fsm)
+    {
+        if (fsm.name != "Gourmand Servant")
+            return;
+
+        var state = fsm.GetState("Complete?")!;
+        var setIdleAnim = fsm.AddState("Set Idle Anim");
+        var gourmand = fsm.FindGameObjectVariable("Gourmand")?.Value;
+        setIdleAnim.AddMethod(() =>
+        {
+            fsm.GetComponent<tk2dLookAnimNPC>().Activate();
+            gourmand!.SetActive(false);
+        });
+
+        setIdleAnim.AddTransition(FsmEvent.Finished.Name, "Idle");
+
+        state.ChangeTransition("TRACKED", setIdleAnim.Name);
+        state.ChangeTransition("FALSE", setIdleAnim.Name);
+        
+        fsm.GetFirstActionOfType<BoolTestMulti>("Idle")?.Enabled = false; // Hero away check
     }
 
     public static void CogworkDancers(PlayMakerFSM fsm)
