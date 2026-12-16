@@ -103,15 +103,15 @@ public static class Configs
         OldDelversDrillSnareSetter = config.Bind(ToolPogoSection, "Old Delvers Drill & Snare Setter", false);
 
         OldFloat = config.Bind(OldPatchSection, "Drifters Cloak Override", false, "Re-adds float override input (Down + Jump).");
-        CloaklessClawline = config.Bind(OldPatchSection, "Cloakless Clawline", false, "Makes Clawline obtainable without the Drifter's Cloak.");
-        BeastBoosts = config.Bind(OldPatchSection, "Beast Boosts", false, "Makes it so the Beast's Crest Needle Art occasionally grants extra height.");
-        BindDashRefresh = config.Bind(OldPatchSection, "Bind Dash Refresh", false, "Adds the bind dash refresh speedtech.");
+        CloaklessClawline = config.Bind(OldPatchSection, "Cloakless Clawline", false);
+        BeastBoosts = config.Bind(OldPatchSection, "Beast Boosts", false);
+        BindDashRefresh = config.Bind(OldPatchSection, "Bind Dash Refresh", false);
         OldMist = config.Bind(OldPatchSection, "Old Mist", false, "Enables room juggling in the Mist.");
         LeverSkips = config.Bind(OldPatchSection, "Lever Skips", false, "Allows certain levers to be hit through walls.");
         OldScuttlebrace = config.Bind(OldPatchSection, "Old Scuttlebrace", false, "Allows Scuttlebrace wall-jumping off unclingable walls.");
-        TrobbioSkip = config.Bind(OldPatchSection, "Trobbio Skip", false, "Allows the slide platforms in Whispering Vaults to be hit with tools.");
-        RemoveFaydownNeedolinCheck = config.Bind(OldPatchSection, "Faydown Cloak Without Needolin", false, "Allows getting the Faydown Cloak without the Needolin.");
-        OldPutrifiedPlanks = config.Bind(OldPatchSection, "Old Putrified Ducts Planks", false, "Allows certain tools to break the planks between Bilewater and Putrified Ducts.");
+        TrobbioSkip = config.Bind(OldPatchSection, "Trobbio Skip", false, "Allows tools to hit the slide platforms in Whispering Vaults.");
+        RemoveFaydownNeedolinCheck = config.Bind(OldPatchSection, "Faydown Cloak Without Needolin", false);
+        OldPutrifiedPlanks = config.Bind(OldPatchSection, "Old Putrified Ducts Planks", false);
 
         SkipCutscene = config.Bind(CutsceneSection, "Skip Cutscenes", true, "Skips cutscenes.");
         SkipAbilityCutscene = config.Bind(CutsceneSection, "Skip Ability Cutscenes", false, "Skips ability pickup cutscenes.");

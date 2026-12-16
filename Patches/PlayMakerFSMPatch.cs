@@ -30,7 +30,6 @@ internal static class PlayMakerFSMPatch
         
         ToolPatch.Scuttlebrace,
         
-        Abilities.NeedleStrike,
         Abilities.Bind,
         Abilities.FaydownNeedolinCheck,
         
