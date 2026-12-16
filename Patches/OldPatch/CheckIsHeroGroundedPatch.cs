@@ -6,7 +6,7 @@ static class CheckIsHeroGroundedPatch
     [HarmonyPrefix]
     static void Prefix(CheckIsCharacterGrounded __instance, ref bool __runOriginal)
     {
-        if (!Configs.BeastBoosts.Value)
+        if (!Configs.BeastBoosts.Value || !__instance.isHero)
             return;
             
         __runOriginal = false;
