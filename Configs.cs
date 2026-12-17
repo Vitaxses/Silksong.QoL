@@ -28,6 +28,7 @@ public static class Configs
     public static ConfigEntry<FastCogworkStatues> FasterCogworkStatues { get; private set; } = null!;
     public static ConfigEntry<bool> FasterVaultkeeper { get; private set; } = null!;
     public static ConfigEntry<bool> FasterMelodyObtain { get; private set; } = null!;
+    public static ConfigEntry<bool> FasterLoyalMergwin { get; private set; } = null!;
 
     public static ConfigEntry<bool> FasterBossLoad { get; private set; } = null!;
 
@@ -43,6 +44,8 @@ public static class Configs
     public static ConfigEntry<bool> OldMist { get; private set; } = null!;
     public static ConfigEntry<bool> TrobbioSkip { get; private set; } = null!;
     public static ConfigEntry<bool> LeverSkips { get; private set; } = null!;
+    public static ConfigEntry<bool> PogoStorage { get; private set; } = null!;
+    public static ConfigEntry<bool> BenchStorage { get; private set; } = null!;
     public static ConfigEntry<bool> RemoveFaydownNeedolinCheck { get; private set; } = null!;
     public static ConfigEntry<bool> OldPutrifiedPlanks { get; private set; } = null!;
 
@@ -95,6 +98,7 @@ public static class Configs
         SkipCaptainOceanRise = config.Bind(NPCIntroSection, "Captain Blueblood", true);
         FasterCogworkStatues = config.Bind(NPCIntroSection, "Cogwork Statues Mode", FastCogworkStatues.None);
         FasterVaultkeeper = config.Bind(NPCIntroSection, "Vaultkeeper Cardinius", true);
+        FasterLoyalMergwin = config.Bind(NPCIntroSection, "Loyal Mergwin", true);
         FasterMelodyObtain = config.Bind(NPCIntroSection, "Melody Obtain", false);
 
         FasterBossLoad = config.Bind(NPCSection, "Faster Boss Start", false, "Removes first-time events for bosses.");
@@ -108,6 +112,8 @@ public static class Configs
         BindDashRefresh = config.Bind(OldPatchSection, "Bind Dash Refresh", false);
         OldMist = config.Bind(OldPatchSection, "Old Mist", false, "Enables room juggling in the Mist.");
         LeverSkips = config.Bind(OldPatchSection, "Lever Skips", false, "Allows certain levers to be hit through walls.");
+        PogoStorage = config.Bind(OldPatchSection, "Pogo Storage", false);
+        BenchStorage = config.Bind(OldPatchSection, "Bench Storage", false);
         OldScuttlebrace = config.Bind(OldPatchSection, "Old Scuttlebrace", false, "Allows Scuttlebrace wall-jumping off unclingable walls.");
         TrobbioSkip = config.Bind(OldPatchSection, "Trobbio Skip", false, "Allows tools to hit the slide platforms in Whispering Vaults.");
         RemoveFaydownNeedolinCheck = config.Bind(OldPatchSection, "Faydown Cloak Without Needolin", false);

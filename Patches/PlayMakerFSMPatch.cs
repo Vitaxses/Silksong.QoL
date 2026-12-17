@@ -28,7 +28,9 @@ internal static class PlayMakerFSMPatch
         FSMEdits.Cutscene.All,
         DreamCutscene.All,
         
-        ToolPatch.Scuttlebrace,
+        ToolPatch.ToolAttacks,
+
+        BenchControl.BenchStorage,
         
         Abilities.Bind,
         Abilities.FaydownNeedolinCheck,

@@ -30,7 +30,7 @@ public static class FasterNPC
 
     public static void Mergwin(PlayMakerFSM fsm)
     {
-        if (fsm.name != "Gourmand Servant")
+        if (fsm.name != "Gourmand Servant" || !Configs.FasterLoyalMergwin.Value)
             return;
 
         var state = fsm.GetState("Complete?")!;
