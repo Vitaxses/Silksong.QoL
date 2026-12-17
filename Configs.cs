@@ -99,7 +99,7 @@ public static class Configs
 
         FasterBossLoad = config.Bind(NPCSection, "Faster Boss Start", false, "Removes first-time events for bosses.");
         
-        PinPogo = config.Bind(ToolPogoSection, "Pinpogo", false);
+        PinPogo = config.Bind(ToolPogoSection, "Pinpogos", false);
         OldDelversDrillSnareSetter = config.Bind(ToolPogoSection, "Old Delvers Drill & Snare Setter", false);
 
         OldFloat = config.Bind(OldPatchSection, "Drifters Cloak Override", false, "Re-adds float override input (Down + Jump).");
