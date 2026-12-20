@@ -15,6 +15,7 @@ A Quality of Life mod for Hollow Knight: Silksong
   + Faster Bellway Station Buy
   + Bell Beast Always Awake
   + Bell Beast Always Ready At Your Location
+  + Bell Beast Fling Control
   + Faster Beastling Call
 - Seaswimmer
   + Faster Animations
@@ -36,9 +37,12 @@ A Quality of Life mod for Hollow Knight: Silksong
   + Cloakless Clawline
   + Old Volt Vessels
   + Bind Dash Refresh
-  + Pimpillo Pogo
+  + Pin Pogos (Straight Pin, Threefold Pin and Longpin)
   + Old Scuttlebrace
   + Old Mist
+  + Pogo Storage
+  + Bench Storage
+  + Lace 2 AI Upslash Break
   + Trobbio Skip
   + Lever Skips
   + Faydown Cloak Without Needolin

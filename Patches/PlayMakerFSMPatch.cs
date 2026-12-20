@@ -12,6 +12,8 @@ internal static class PlayMakerFSMPatch
         FasterBoss.All,
         FasterNPC.All,
 
+        BossManipulation.Lace2AIUpslashBreak,
+
         Bellway.BellBeast,
         Bellway.Toll,
         
@@ -32,8 +34,7 @@ internal static class PlayMakerFSMPatch
 
         BenchControl.BenchStorage,
         
-        Abilities.Bind,
-        Abilities.FaydownNeedolinCheck,
+        Abilities.All,
         
         SkipWeakness.SkipWeaknessPatch,
         

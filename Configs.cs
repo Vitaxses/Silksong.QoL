@@ -46,6 +46,7 @@ public static class Configs
     public static ConfigEntry<bool> LeverSkips { get; private set; } = null!;
     public static ConfigEntry<bool> PogoStorage { get; private set; } = null!;
     public static ConfigEntry<bool> BenchStorage { get; private set; } = null!;
+    public static ConfigEntry<bool> LaceAIManip { get; private set; } = null!;
     public static ConfigEntry<bool> RemoveFaydownNeedolinCheck { get; private set; } = null!;
     public static ConfigEntry<bool> OldPutrifiedPlanks { get; private set; } = null!;
 
@@ -114,6 +115,7 @@ public static class Configs
         LeverSkips = config.Bind(OldPatchSection, "Lever Skips", false, "Allows certain levers to be hit through walls.");
         PogoStorage = config.Bind(OldPatchSection, "Pogo Storage", false);
         BenchStorage = config.Bind(OldPatchSection, "Bench Storage", false);
+        LaceAIManip = config.Bind(OldPatchSection, "Lace AI Break", false);
         OldScuttlebrace = config.Bind(OldPatchSection, "Old Scuttlebrace", false, "Allows Scuttlebrace wall-jumping off unclingable walls.");
         TrobbioSkip = config.Bind(OldPatchSection, "Trobbio Skip", false, "Allows tools to hit the slide platforms in Whispering Vaults.");
         RemoveFaydownNeedolinCheck = config.Bind(OldPatchSection, "Faydown Cloak Without Needolin", false);

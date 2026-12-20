@@ -9,6 +9,7 @@ namespace QoL;
 
 [BepInDependency(FsmUtilPlugin.Id)]
 [BepInDependency(ModMenuPlugin.Id)]
+[BepInDependency(QoLMenu.I18NId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInAutoPlugin(id: "io.github.vitaxses.qol")]
 [ModMenuIgnore]
 public sealed partial class QoLPlugin : BaseUnityPlugin
